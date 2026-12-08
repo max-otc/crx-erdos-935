@@ -8,7 +8,7 @@ This repository adds the Lean proof of part (i) from abc for every ℓ, with par
 
 **Statements.** Every theorem of formal-conjectures `ErdosProblems/935.lean`, copied verbatim: `FC_parts_i`, `FC_parts_ii`, `FC_parts_iii`, `FC_variants_mahler`, `FC_variants_ell_two`. `FC_erdos_935` is their conjunction.
 
-**Hypothesis** (parts (i) and (iii) only). The abc conjecture in the Masser–Oesterlé form (`MasserOesterle`, `AbcCond/Conjectures.lean`). `masserOesterle_of_statement` derives it from `AbcInequalityRationals.Statement`, the explicit abc statement released by L. Alpöge on 7 December 2026 (`Alpoge/`, copied byte for byte; its proof is not yet released).
+**Hypothesis** (parts (i) and (iii) only). The abc conjecture in the Masser–Oesterlé form (`MasserOesterle`, `AbcCond/Conjectures.lean`). `masserOesterle_of_statement` derives it from `AbcInequalityRationals.Statement`, the explicit abc statement released by L. Alpöge on 7 December 2026 (`Alpoge/`, fetched by `fetch-alpoge.sh` and checked by SHA-256; its proof is not yet released).
 
 **Theorems** (namespace `AbcCond.Erdos935`):
 
@@ -35,7 +35,7 @@ Files: `AbcCond/Erdos935.lean` (parts (i), (iii)), `AbcCond/Erdos935Pell.lean` (
 | `history.md`, `cite.bib`, `AXIOMS.txt` | history, citation, `#print axioms` output |
 | `verify.sh`, `comparator-nanoda.json`, `SHA256SUMS` | replay, comparator input, hashes |
 
-**Build.** Lean v4.37.0-rc1, Mathlib `31ce06ea`: `lake exe cache get && lake build`.
+**Build.** Lean v4.37.0-rc1, Mathlib `31ce06ea`: `./fetch-alpoge.sh && lake exe cache get && lake build`.
 
 **Verify.** `./verify.sh`, about 2.5 min with the Mathlib cache present: hashes, build, `lake env lean --trust=0 -DwarningAsError=true` with the axiom check, definition tests, `lake comparator` with the Lean kernel and nanoda. On macOS comparator runs without its bubblewrap sandbox; on Linux it runs sandboxed.
 

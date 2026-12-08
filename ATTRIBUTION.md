@@ -13,7 +13,7 @@ This repository: Apache-2.0 (`LICENSE`), except the file of Alpöge's release, w
 ## 2. Alpöge, statements-only release (hypothesis)
 
 - Origin: L. Alpöge, `alpo.ge/statements_only.tar.gz`, released 7 Dec 2026, tarball SHA-256 `8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796` (our download; no publisher hash).
-- File: `Alpoge/AbcInequalityRationals.lean`, SHA-256 `3272d992967acfe7799c9d401e6b77ae1fe6ff5dc43827cfd61ddfb9d7e8f1af` as released (`Alpoge/SHA256SUMS`). The module header (`module`, `public import Mathlib`, `@[expose] public section`) replaces `import Mathlib`; the rest is unchanged (`Alpoge/SOURCE.md`). Defines the hypothesis `AbcInequalityRationals.Statement`.
+- File: `Alpoge/AbcInequalityRationals.lean`, SHA-256 `3272d992967acfe7799c9d401e6b77ae1fe6ff5dc43827cfd61ddfb9d7e8f1af` as released (`Alpoge/SHA256SUMS`). It is not part of this repository: `fetch-alpoge.sh` downloads it at build time. The module header (`module`, `public import Mathlib`, `@[expose] public section`) replaces `import Mathlib`; the rest is unchanged (`Alpoge/SOURCE.md`). Defines the hypothesis `AbcInequalityRationals.Statement`.
 - Licence: **none stated.** The tarball has no LICENSE, README or header. All rights in the file stay with its author (`Alpoge/SOURCE.md`).
 
 ## 3. Mathlib and the Lean toolchain

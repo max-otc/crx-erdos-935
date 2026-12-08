@@ -21,7 +21,7 @@ sources:
     id: "https://alpo.ge/statements_only.tar.gz"
     location: "AbcInequalityRationals.lean, SHA-256 3272d992967acfe7799c9d401e6b77ae1fe6ff5dc43827cfd61ddfb9d7e8f1af, released 7 December 2026"
     relationship: "other"
-    note: "The hypothesis of every compared theorem; copied byte for byte into Challenge.lean (module header added, the unproved closing declaration `statement` omitted). The proof derives from it the abc conjecture in the form of formal-conjectures `ABC.abc.variants.lt_constant_mul` (`AbcCond.masserOesterle_of_statement`). The proofs of the announced results have not been released."
+    note: "The hypothesis of every compared theorem; Challenge.lean imports it from Alpoge/AbcInequalityRationals.lean, which fetch-alpoge.sh downloads and checks against its SHA-256; this repository does not contain the file. The proof derives from it the abc conjecture in the form of formal-conjectures `ABC.abc.variants.lt_constant_mul` (`AbcCond.masserOesterle_of_statement`). The proofs of the announced results have not been released."
   - title: "On the power-free parts of consecutive integers"
     authors:
       - "B. M. M. de Weger"

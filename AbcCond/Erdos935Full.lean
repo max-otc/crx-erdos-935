@@ -59,8 +59,4 @@ theorem erdos_935_of_abc (h : MasserOesterle) : FC_erdos_935 :=
   ⟨erdos_935_parts_i_of_abc h, erdos_935_parts_ii, erdos_935_parts_iii_of_abc h,
     erdos_935_variants_mahler, erdos_935_variants_ell_two⟩
 
-/-- Erdős 935 in full, from the released abc statement (carries its `sorry`). -/
-theorem erdos_935 : FC_erdos_935 :=
-  erdos_935_of_abc (masserOesterle_of_statement AbcInequalityRationals.statement)
-
 end AbcCond.Erdos935

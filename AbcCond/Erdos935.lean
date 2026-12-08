@@ -528,14 +528,6 @@ theorem erdos_935_parts_iii_of_abc (h : MasserOesterle) : FC_parts_iii := by
       _ ≤ (n : ℝ) ^ (-(1 / 2 : ℝ)) * (n : ℝ) ^ (ℓ + 1) :=
           mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hx (by omega)) (by positivity)
 
-/-- Erdős 935 part i, from the released abc statement (carries its `sorry`). -/
-theorem erdos_935_parts_i : FC_parts_i :=
-  erdos_935_parts_i_of_abc (masserOesterle_of_statement AbcInequalityRationals.statement)
-
-/-- Erdős 935 part iii, from the released abc statement (carries its `sorry`). -/
-theorem erdos_935_parts_iii : FC_parts_iii :=
-  erdos_935_parts_iii_of_abc (masserOesterle_of_statement AbcInequalityRationals.statement)
-
 end Erdos935
 
 end AbcCond

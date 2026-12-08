@@ -1,18 +1,16 @@
 module
 
 public import Mathlib
-public import Alpoge.AbcInequalityRationals
 
 @[expose] public section
 
 /-!
-# Standard abc conjecture and the bridge from the released explicit statement
+# The abc conjecture
 
 `MasserOesterle` is the formal-conjectures statement `ABC.abc.variants.lt_constant_mul`
-(formal-conjectures 599cfdf, `FormalConjectures/Wikipedia/ABC.lean`), quantified over `ε`.
-Every conditional result in this library assumes `MasserOesterle`, so any proof of the
-abc conjecture settles it. `masserOesterle_of_statement` derives it from
-`AbcInequalityRationals.Statement` (statements_only release, 7 Dec 2026).
+(formal-conjectures 599cfdf, `FormalConjectures/Wikipedia/ABC.lean`), quantified over `ε`, and
+`ABCFinite` is `ABC.abc`. Every conditional result in this library assumes `MasserOesterle`;
+`masserOesterle_of_abcFinite` derives it from `ABCFinite`.
 -/
 
 namespace AbcCond
@@ -31,49 +29,6 @@ lemma one_le_radical {n : ℕ} : 1 ≤ radical n := by
   unfold radical
   exact Nat.one_le_iff_ne_zero.mpr (Finset.prod_ne_zero_iff.mpr fun p hp =>
     (Nat.prime_of_mem_primeFactors hp).ne_zero)
-
-lemma tower_pos (h x : ℕ) (hh : 0 < h) : 0 < AbcInequalityRationals.AbcStatement.tower h x := by
-  obtain ⟨k, rfl⟩ : ∃ k, h = k + 1 := ⟨h - 1, by omega⟩
-  simp only [AbcInequalityRationals.AbcStatement.tower]
-  positivity
-
-/-- The released explicit abc inequality implies the abc conjecture. -/
-theorem masserOesterle_of_statement (h : AbcInequalityRationals.Statement) : MasserOesterle := by
-  intro ε hε
-  obtain ⟨n, hn⟩ := exists_nat_one_div_lt hε
-  obtain ⟨T, hT⟩ : ∃ T : ℕ, AbcInequalityRationals.AbcStatement.tower 3 (12 * n + 90) = T :=
-    ⟨_, rfl⟩
-  have hTpos' : 0 < T := by
-    rw [← hT]
-    exact tower_pos 3 _ (by norm_num)
-  have hTpos : (0 : ℝ) < T := by exact_mod_cast hTpos'
-  refine ⟨2 * T, ?_⟩
-  intro a b c ha hb _hc hcop habc
-  have hab : a.Coprime b := by
-    by_cases hne : a = b
-    · subst hne
-      have hac : a.Coprime c := hcop (by simp) (by simp) (by omega)
-      rw [← habc, Nat.Coprime, Nat.gcd_add_self_right, Nat.gcd_self] at hac
-      rw [hac]
-      exact Nat.coprime_one_left 1
-    · exact hcop (by simp) (by simp) hne
-  have key : (c : ℝ) ≤ (AbcInequalityRationals.AbcStatement.tower 3 (12 * n + 90) : ℕ) *
-      (AbcInequalityRationals.AbcStatement.naturalRadical (a * b * c) : ℝ) ^ (1 + 1 / ((n : ℝ) + 1)) :=
-    h n a b c ha hb hab habc
-  rw [hT] at key
-  clear hT
-  have hr : (1 : ℝ) ≤ (radical (a * b * c) : ℝ) := by exact_mod_cast one_le_radical
-  have hrad : (AbcInequalityRationals.AbcStatement.naturalRadical (a * b * c) : ℝ) =
-      (radical (a * b * c) : ℝ) := rfl
-  rw [hrad] at key
-  have hexp : (1 : ℝ) + 1 / ((n : ℝ) + 1) ≤ 1 + ε := by linarith
-  have hmono : (radical (a * b * c) : ℝ) ^ (1 + 1 / ((n : ℝ) + 1)) ≤
-      (radical (a * b * c) : ℝ) ^ (1 + ε) := Real.rpow_le_rpow_of_exponent_le hr hexp
-  have hpos : (0 : ℝ) < (radical (a * b * c) : ℝ) ^ (1 + ε) :=
-    Real.rpow_pos_of_pos (by linarith) _
-  calc (c : ℝ) ≤ T * (radical (a * b * c) : ℝ) ^ (1 + 1 / ((n : ℝ) + 1)) := key
-    _ ≤ T * (radical (a * b * c) : ℝ) ^ (1 + ε) := by gcongr
-    _ < 2 * T * (radical (a * b * c) : ℝ) ^ (1 + ε) := by nlinarith
 
 /-- The abc conjecture in the finiteness form of formal-conjectures `ABC.abc`. -/
 def ABCFinite : Prop :=
@@ -129,5 +84,28 @@ theorem abcFinite_of_masserOesterle (h : MasserOesterle) : ABCFinite := by
   have hcB := hB a b c ha hb hc hcop habc hbig
   simp only [Set.mem_prod, Set.mem_Iic]
   omega
+
+/-- The finiteness form implies the constant form: `ABC.abc` implies
+`ABC.abc.variants.lt_constant_mul`. -/
+theorem masserOesterle_of_abcFinite (h : ABCFinite) : MasserOesterle := by
+  intro ε hε
+  obtain ⟨m, hm⟩ := (h ε hε).bddAbove
+  refine ⟨(m.2.2 : ℝ) + 2, ?_⟩
+  intro a b c ha hb hc hcop habc
+  have hR1 : (1 : ℝ) ≤ (radical (a * b * c) : ℝ) ^ (1 + ε) :=
+    Real.one_le_rpow (by exact_mod_cast one_le_radical) (by linarith)
+  have hM : (0 : ℝ) ≤ m.2.2 := by positivity
+  have hmul : (m.2.2 + 2 : ℝ) * 1 ≤ (m.2.2 + 2) * (radical (a * b * c) : ℝ) ^ (1 + ε) :=
+    mul_le_mul_of_nonneg_left hR1 (by linarith)
+  by_cases hlt : (radical (a * b * c) : ℝ) ^ (1 + ε) < c
+  · have hmem : (a, b, c) ∈ {(a, b, c) : ℕ × ℕ × ℕ | 0 < a ∧ 0 < b ∧ 0 < c ∧
+        ({a, b, c} : Set ℕ).Pairwise Nat.Coprime ∧ a + b = c ∧
+        (radical <| a * b * c : ℝ) ^ (1 + ε) < c} := ⟨ha, hb, hc, hcop, habc, hlt⟩
+    have hle : (a, b, c) ≤ m := hm hmem
+    have hcm : c ≤ m.2.2 := (Prod.le_def.mp (Prod.le_def.mp hle).2).2
+    have hcm' : (c : ℝ) ≤ m.2.2 := by exact_mod_cast hcm
+    linarith
+  · push_neg at hlt
+    nlinarith
 
 end AbcCond

@@ -1,5 +1,9 @@
-import Mathlib
-import AbcCond.Conjectures
+module
+
+public import Mathlib
+public import AbcCond.Conjectures
+
+@[expose] public section
 
 /-!
 # Erdős Problem 935, parts i and iii, from the abc conjecture

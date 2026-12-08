@@ -1,5 +1,9 @@
-import Mathlib
-import Alpoge.AbcInequalityRationals
+module
+
+public import Mathlib
+public import Alpoge.AbcInequalityRationals
+
+@[expose] public section
 
 /-!
 # Standard abc conjecture and the bridge from the released explicit statement

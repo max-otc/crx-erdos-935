@@ -1,6 +1,10 @@
-import Mathlib
-import AbcCond.Erdos935
-import AbcCond.Erdos935Pell
+module
+
+public import Mathlib
+public import AbcCond.Erdos935
+public import AbcCond.Erdos935Pell
+
+@[expose] public section
 
 /-!
 # Erdős Problem 935 in full

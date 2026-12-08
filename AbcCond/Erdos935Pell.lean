@@ -14,12 +14,16 @@ limitations under the License.
 Ported from Daniel Veljjanoski, `veljjanoski/erdos935-palomar`, `Solution.lean`, commit
 80decbdd1cca367db2185caf5e62acefc28a71d6 (1 November 2026), registered as Palomar entry
 PALOMAR-2026-11-01-000027 (the `formal_proof` link of formal-conjectures). Changes: the
-namespace (`AbcCond.Erdos935Pell`), plain `import` instead of the module system, and the
+namespace (`AbcCond.Erdos935Pell`) and the
 helper `Erdos367.B` taken from `AbcCond.Erdos935` (the same verbatim formal-conjectures
 definition). The proofs are unchanged.
 -/
-import Mathlib
-import AbcCond.Erdos935
+module
+
+public import Mathlib
+public import AbcCond.Erdos935
+
+@[expose] public section
 
 /-!
 # Erdős Problem 935: part ii and the variants `mahler`, `ell_two` (unconditional)

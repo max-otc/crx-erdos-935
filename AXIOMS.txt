@@ -1,0 +1,18 @@
+# Release theorems. Command, from the repository root:
+#   lake env lean --trust=0 -DwarningAsError=true AbcCond/Release935/Solution.lean
+# Run 2026-12-08 ET, Lean v4.37.0-rc1, Mathlib 31ce06ea, as verify.sh step 4. Exit 0, no warnings.
+'AbcCond.Release935.erdos_935_parts_i_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbcCond.Release935.erdos_935_parts_iii_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbcCond.Release935.erdos_935_parts_i_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbcCond.Release935.erdos_935_parts_iii_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Source theorems. Command: lake env lean on a file with import AbcCond.Erdos935 and
+#   #print axioms lines. Run 2026-12-08 02:01 ET.
+'AbcCond.Erdos935.erdos_935_parts_i_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbcCond.Erdos935.erdos_935_parts_iii_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbcCond.masserOesterle_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbcCond.Erdos935.erdos_935_parts_i' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'AbcCond.Erdos935.erdos_935_parts_iii' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+# erdos_935_parts_i and erdos_935_parts_iii are the unconditional forms. They use Alpoge's
+# placeholder `theorem AbcInequalityRationals.statement : Statement := sorry`; his proof is not
+# released. This release does not claim them.

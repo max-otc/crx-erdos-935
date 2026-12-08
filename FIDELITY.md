@@ -62,4 +62,4 @@ Conditional only.
 
 ## Human sign-off
 
-pending: Max Guillabert
+Sign-off: Max Guillabert (CRX) and C. Camelo (University of Warwick), 8 Dec 2026.

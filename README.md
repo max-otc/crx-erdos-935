@@ -39,7 +39,7 @@ Files: `AbcCond/Erdos935.lean` (parts (i), (iii)), `AbcCond/Erdos935Pell.lean` (
 
 **Verify.** `./verify.sh`, about 2.5 min with the Mathlib cache present: hashes, build, `lake env lean --trust=0 -DwarningAsError=true` with the axiom check, definition tests, `lake comparator` with the Lean kernel and nanoda. On macOS comparator runs without its bubblewrap sandbox; on Linux it runs sandboxed.
 
-**AI role and owner.** AI systems wrote the Lean proofs and the note, searched the literature and packed the release files; independent AI runs checked the Lean, the statement match, the note and the credit (`history.md` per step). Sign-off: Max Guillabert (CRX) and C. Camelo (University of Warwick), 8 Dec 2026.
+**AI role and owner.** AI systems wrote the Lean proofs and the note, searched the literature and packed the release files; independent AI runs checked the Lean, the statement match, the note and the credit (`history.md` per step). Checked and signed off by Max Guillabert (CRX), who answers for this release, and by C. Camelo (University of Warwick), 8 Dec 2026.
 
 **License.** Apache-2.0 for `AbcCond/`; `AbcCond/Erdos935Pell.lean` keeps its author's Apache-2.0 notice. The files in `Alpoge/` belong to their author (`Alpoge/SOURCE.md`).
 

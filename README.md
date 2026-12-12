@@ -1,4 +1,8 @@
-# Erdős Problem #935 in full: parts (i) and (iii) from the abc conjecture, part (ii) and the solved variants unconditionally
+# Erdős Problem #935 in full: Lean 4 proofs of parts (i), (ii), (iii) and the solved variants
+
+First public Lean-checked proof of part (i), conditional on abc, published 8 Dec 2026 (https://github.com/max-otc/crx-erdos-935, commit 3e8adc1, PALOMAR-2026-12-08-000057). Unconditional since OpenAI's abc release on 12 Dec 2026; the Lean build against openai/math passes with standard axioms.
+
+**Unconditional build.** Branch `palomar-v2`, commit [50ed88d](https://github.com/max-otc/crx-erdos-935/tree/50ed88de2aa46d211f873b7aed96967ce4861c74): parts (i) and (iii) in their formal-conjectures form, with the abc theorem of openai/math (commit 0a7d702). The rest of this page describes the 8 December 2026 release on this branch, with abc as a hypothesis.
 
 **Credit.**
 - Part (ii) and the variants `mahler` and `ell_two`: Daniel Veljjanoski, `veljjanoski/erdos935-palomar`, commit `80decbdd1cca367db2185caf5e62acefc28a71d6`, 1 November 2026 (Palomar entry PALOMAR-2026-11-01-000027, the `formal_proof` link of formal-conjectures; Apache-2.0). `AbcCond/Erdos935Pell.lean` is his `Solution.lean` with the namespace and imports changed; the proofs are unchanged. formal-conjectures credits part (ii) to van Doorn's Pell construction for Problem #367, also given by Aletheia (Feng et al., arXiv:2601.22401, §4.2); his proof uses the same Pell equation with n = x − 1. `mahler` is Erdős's argument from Mahler's result.

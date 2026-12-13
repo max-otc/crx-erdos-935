@@ -1,6 +1,6 @@
 # Erdős Problem #935 in full: Lean 4 proofs of parts (i), (ii), (iii) and the solved variants
 
-First public Lean-checked proof of part (i), conditional on abc, published 8 Dec 2026 (https://github.com/max-otc/crx-erdos-935, commit 3e8adc1, PALOMAR-2026-12-08-000057). Unconditional since OpenAI's abc release on 12 Dec 2026; the Lean build against openai/math passes with standard axioms.
+Lean-checked proof of part (i), conditional on abc, published 8 Dec 2026 (https://github.com/max-otc/crx-erdos-935, commit 3e8adc1). Palomar registered it as PALOMAR-2026-12-08-000057 from commit `b64587b` (branch `palomar`), a snapshot with the formal-conjectures abc as hypothesis and no Alpöge file. Unconditional since OpenAI's abc release on 12 Dec 2026; the Lean build against openai/math passes with standard axioms.
 
 **Unconditional build.** Branch `palomar-v2`, commit [50ed88d](https://github.com/max-otc/crx-erdos-935/tree/50ed88de2aa46d211f873b7aed96967ce4861c74): parts (i) and (iii) in their formal-conjectures form, with the abc theorem of openai/math (commit 0a7d702). The rest of this page describes the 8 December 2026 release on this branch, with abc as a hypothesis.
 
